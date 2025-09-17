@@ -1,0 +1,656 @@
+fileVersion: 1
+id: f44ed737-ca7d-4210-ac80-dff39fa38a97
+name: STG_LINEITEM_ORDERS_DIM_LOOKUP
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: false
+  description: Creates and populates the STG_LINEITEM_ORDERS_DIM_LOOKUP stage table by truncating it first if it exists and then inserting data from STG_LINEITEM_ORDERS, DIM_CUSTOMER, DIM_PART, and DIM_SUPPLIER.
+  isMultisource: false
+  locationName: TARGET
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c078804a-07bc-415b-a713-55fce62663dc
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - This column represents the customer key associated with an order.
+          - It originates from the 'ORDER_CUSTKEY' column in the 'STG_LINEITEM_ORDERS' table.
+          - This key is crucial for linking orders to customer information in downstream reporting and analysis, enabling insights into customer purchasing behavior.
+          - Serves as a foreign key for joining with customer dimension tables.
+        name: ORDER_CUSTKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 18a7a649-9cd6-4d88-8ece-10a5b9435c9c
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 7cdb6b2f-5bce-41f1-bb35-03d45f77e9e8
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - This column represents the part key associated with a line item.
+          - It is sourced directly from the 'LINEITEM_PARTKEY' column of the 'STG_LINEITEM_ORDERS' table.
+          - Used for linking line items to specific parts or products.
+          - This column is essential for analyzing sales and distribution patterns by part.
+        name: LINEITEM_PARTKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 34026258-463e-4cb5-9241-8854c3459dc3
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 81f12722-e315-446e-a132-d469cdd4a87a
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - This column represents the supplier key associated with a line item.
+          - It is derived from the 'LINEITEM_SUPPKEY' column in the 'STG_LINEITEM_ORDERS' table.
+          - This key links the line item to the supplier who provided the part. 
+          - Useful for supply chain analysis and supplier performance metrics.
+        name: LINEITEM_SUPPKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 0913cefd-87d4-474c-a5db-56b75309922f
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 495e94cb-0545-43ef-9cd4-0d5b1f440245
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - This column represents the order key associated with a line item.
+          - It comes directly from the 'LINEITEM_ORDERKEY' column in the 'STG_LINEITEM_ORDERS' table.
+          - This key is fundamental for connecting line items to their respective orders, which allows for detailed order-level analysis.
+          - Enables the creation of order-specific reports and KPIs.
+        name: LINEITEM_ORDERKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 42ce0238-11be-4f90-9fb3-b49eacc16550
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 751a40dd-53c2-40c3-85bc-ebc6c2ca29bc
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - Represents the line number within a specific order.
+          - It is sourced from the 'LINEITEM_LINENUMBER' column of the 'STG_LINEITEM_ORDERS' table.
+          - Helps in identifying individual items within an order, useful for detailed transaction analysis.
+          - This column plays a role in determining the sequence of items in an order.
+        name: LINEITEM_LINENUMBER
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: bafdb14d-a37b-4041-aa73-a67b004cbc76
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 79ca309b-36bc-4b05-945e-a0610573293f
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - Represents the quantity of the item in a line item.
+          - This column is sourced from the 'LINEITEM_QUANTITY' column of the 'STG_LINEITEM_ORDERS' table.
+          - This quantity is essential for calculating order values, inventory management, and sales analysis.
+          - It enables the computation of key business metrics such as total units sold and average order size.
+        name: LINEITEM_QUANTITY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: ca5e5a76-4921-4929-ab26-e2973ae707d6
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 4914f4eb-1489-4306-beca-6043042cc120
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - Represents the total price of the item in a line item before discount.
+          - It is sourced directly from the 'LINEITEM_EXTENDEDPRICE' column of the 'STG_LINEITEM_ORDERS' table.
+          - Essential for revenue calculations and profitability analysis at the line item level.
+          - This column contributes to metrics like gross sales and average revenue per item.
+        name: LINEITEM_EXTENDEDPRICE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 28d0de84-1a99-4c0c-bc9c-e9079779d800
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5e02c8ce-35c3-4e02-9869-b80cbff5a0a5
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - Represents the discount applied to a line item.
+          - It is sourced from the 'LINEITEM_DISCOUNT' column of the 'STG_LINEITEM_ORDERS' table.
+          - Crucial for calculating net revenue and understanding the impact of discounts on sales.
+          - Used in financial reporting and pricing strategy analysis to evaluate the effectiveness of discount campaigns.
+        name: LINEITEM_DISCOUNT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 72b47105-d43d-436d-8f1f-5d8ca9525a71
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 67e1bd41-6113-4c4b-a338-a64f26ad50bf
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - Represents the tax amount for a line item.
+          - It is sourced from the 'LINEITEM_TAX' column of the 'STG_LINEITEM_ORDERS' table.
+          - Important for accurate financial reporting and compliance with tax regulations.
+          - This column is utilized in calculating total order costs and contributes to understanding the tax implications of sales.
+        name: LINEITEM_TAX
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: a3686c8d-1dc9-40f0-b30b-ebf667790a3c
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c3c3d639-14df-4605-9fae-2d4dcdb0996f
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the return flag for a line item, indicating whether the item was returned.
+          - It is sourced from the 'LINEITEM_RETURNFLAG' column of the 'STG_LINEITEM_ORDERS' table.
+          - Useful for tracking returns and understanding product return rates.
+          - It helps in identifying potential issues with product quality or customer satisfaction.
+        name: LINEITEM_RETURNFLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 32b79c8b-16f9-4ea2-a67f-5b0ee9cc1968
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 29481b5c-86ec-4c90-8358-df2f765a6ac2
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the status of a line item.
+          - It is sourced from the 'LINEITEM_LINESTATUS' column of the 'STG_LINEITEM_ORDERS' table.
+          - Provides insights into the fulfillment process and potential bottlenecks.
+          - This column is crucial for monitoring order progress and identifying issues that may delay order completion.
+        name: LINEITEM_LINESTATUS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c4268aaa-16ec-4554-b7f6-d54df1010f3c
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 0e8b8fc3-827c-436e-8c7f-8be0e74140b0
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: DATE
+        description: |-
+          - Represents the date when a line item was shipped.
+          - It is sourced from the 'LINEITEM_SHIPDATE' column of the 'STG_LINEITEM_ORDERS' table.
+          - Crucial for tracking delivery performance and identifying shipping delays.
+          - Used in logistics and supply chain analysis to optimize shipping processes and improve customer satisfaction.
+        name: LINEITEM_SHIPDATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 86e4276c-9cb9-4aa6-b2b5-0561f0f5cb1e
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: f41c547b-a1d0-4183-9357-5d47d755218e
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: DATE
+        description: |-
+          - Represents the date when a line item was committed for shipping.
+          - It is sourced from the 'LINEITEM_COMMITDATE' column of the 'STG_LINEITEM_ORDERS' table.
+          - Provides insights into the order fulfillment process and helps track adherence to delivery schedules.
+          - Aids in monitoring and improving the efficiency of order processing and logistics.
+        name: LINEITEM_COMMITDATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 9ce17858-d6d5-4628-a6ce-e9dbe9542464
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: e063c6d3-d821-4724-9328-41b93cabd590
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: DATE
+        description: |-
+          - Represents the date when a line item was received by the customer.
+          - It is sourced from the 'LINEITEM_RECEIPTDATE' column of the 'STG_LINEITEM_ORDERS' table.
+          - Used to measure delivery times and customer satisfaction with delivery speed.
+          - Essential for supply chain performance analysis and identifying potential issues in the delivery process.
+        name: LINEITEM_RECEIPTDATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 988b34db-9fbe-4666-90be-e7b18a9d18de
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: fc88c411-e06a-4535-af0c-df63b1eac273
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the shipping instructions for a line item.
+          - It is sourced from the 'LINEITEM_SHIPINSTRUCT' column of the 'STG_LINEITEM_ORDERS' table.
+          - Provides specific details on how the item should be shipped, which can impact delivery performance.
+          - Used to ensure proper handling and delivery of goods, especially for fragile or sensitive items.
+        name: LINEITEM_SHIPINSTRUCT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: a768291c-93fa-4bcd-9c29-187ad48eb68f
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 21d294d0-f818-445a-b4b2-0bc93b0bbddc
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the mode of shipment for a line item.
+          - It is sourced from the 'LINEITEM_SHIPMODE' column of the 'STG_LINEITEM_ORDERS' table.
+          - Influences delivery time, cost, and reliability.
+          - Used in logistics and supply chain analysis to optimize shipping strategies and reduce transportation costs.
+        name: LINEITEM_SHIPMODE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 850b1be8-3b49-4e92-a7b0-46e8a5f842d4
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c8601ca3-bc7c-4571-ba4d-3e5bf05eaaa5
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents any comments or notes related to a specific line item.
+          - It is sourced from the 'LINEITEM_COMMENT' column of the 'STG_LINEITEM_ORDERS' table.
+          - Can provide additional context or information about the item, order, or customer requirements.
+          - Used for internal communication and documentation purposes to improve order handling and customer service.
+        name: LINEITEM_COMMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e9608596-9c97-415b-8874-dcd89ec87f28
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 148c72fe-dce0-41f4-962d-5558bbf791a6
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - This column represents the unique identifier for an order.
+          - It is sourced directly from the 'ORDER_ORDERKEY' column of the 'STG_LINEITEM_ORDERS' table.
+          - This key is crucial for identifying and tracking individual orders throughout the system.
+          - It serves as a primary key for the order and is used to link order information across various tables.
+        name: ORDER_ORDERKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4b4433a2-73c0-4ece-a494-40be93e1d9ff
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: a8ff5b71-eac7-45cf-b6ab-466c7325b321
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - This column indicates the current status of an order.
+          - It is sourced from the 'ORDER_ORDERSTATUS' column of the 'STG_LINEITEM_ORDERS' table.
+          - This status can be used to monitor order progress, identify delays, and improve order fulfillment processes.
+          - It is a key attribute for reporting on order completion rates and identifying potential issues in the order lifecycle.
+        name: ORDER_ORDERSTATUS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: a6405116-b704-4154-9e32-de19a041a2e5
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 976cc446-1c01-47ec-aedb-2f02d101ca87
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - Represents the total price of an order.
+          - Sourced from 'ORDER_TOTALPRICE' column in 'STG_LINEITEM_ORDERS' table.
+          - Reflects the sum of all items in the order.
+          - Used for revenue analysis, financial reporting, and calculating average order value.
+        name: ORDER_TOTALPRICE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e942c33b-2bc6-4a8d-877f-f790dff727b5
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: d632c961-66a0-410e-91b2-fa7448601ca4
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - This column represents the total order price.
+          - It is sourced from the 'ORDER_TOTAL_ORDER_PRICE' column in the 'STG_LINEITEM_ORDERS' table.
+          - It reflects the final amount paid by the customer, including taxes and discounts.
+          - Used for financial reporting and revenue analysis, providing insights into overall sales performance.
+        name: ORDER_TOTAL_ORDER_PRICE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: f48771b8-8693-46c5-9ad1-9f4e27743bf8
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 36cf2726-882a-4617-ac90-24d743f28901
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: DATE
+        description: |-
+          - Represents the date when the order was placed.
+          - Derived from the 'ORDER_ORDERDATE' column in the 'STG_LINEITEM_ORDERS' table.
+          - Used for trend analysis, sales forecasting, and monitoring seasonal patterns.
+          - Essential for reporting on order volumes, revenue trends, and customer behavior over time.
+        name: ORDER_ORDERDATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4b56374f-668f-4adf-8533-23c31213200c
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 2efee54a-8b37-4e16-b508-fbc3dbfa271a
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the numerical order priority.
+          - Sourced from 'ORDER_ORDERPRIORITY_NUM' column in 'STG_LINEITEM_ORDERS' table.
+          - Indicates the level of urgency associated with the order.
+          - Used for prioritizing order fulfillment and resource allocation based on customer needs and business objectives.
+        name: ORDER_ORDERPRIORITY_NUM
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 618965e8-b2b0-470c-8f38-423bf106d6ec
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: cc4c1dc3-730e-4198-8c15-b8ca85f80b46
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the description of the order priority.
+          - Sourced from 'ORDER_ORDERPRIORITY_DESC' column in 'STG_LINEITEM_ORDERS' table.
+          - Describes the level of urgency or importance assigned to an order.
+          - Used for prioritizing order processing and resource allocation to meet customer expectations and business goals.
+        name: ORDER_ORDERPRIORITY_DESC
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c7b990aa-d607-456a-8265-f6e14fd4a389
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: a5bdc43b-b978-4c74-9dbb-ceaa395a88a1
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - Represents the clerk responsible for processing the order.
+          - Sourced from 'ORDER_CLERK' column in 'STG_LINEITEM_ORDERS' table.
+          - Identifies the employee handling the order, which can be useful for performance tracking and accountability.
+          - Used for monitoring employee workload and identifying potential training needs or process improvements.
+        name: ORDER_CLERK
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 8d9c1830-20f5-4fd3-930f-e2cb122a87b1
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: a6ecd639-b94c-43e8-9534-224a8f3506ba
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - Represents the shipping priority assigned to the order.
+          - Sourced from 'ORDER_SHIPPRIORITY' column in 'STG_LINEITEM_ORDERS' table.
+          - Indicates the importance of fast delivery for the order, which can impact shipping costs and customer satisfaction.
+          - Used for prioritizing shipments and optimizing logistics to meet delivery deadlines and customer expectations.
+        name: ORDER_SHIPPRIORITY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: b6d58fca-42fe-4eb7-b279-5fdce3f15459
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8f1eecfc-3c27-4c36-9375-eff8a383d14d
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: STRING
+        description: |-
+          - This column contains any comments or additional information about the order.
+          - It is sourced from the 'ORDER_COMMENT' column in the 'STG_LINEITEM_ORDERS' table.
+          - Used for internal notes and special instructions related to the order.
+          - This information is valuable for improving order handling and customer service, ensuring specific needs are met.
+        name: ORDER_COMMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: fa431aa3-45d8-4a11-82ea-e4e34b24d998
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c33d764d-f944-426a-967b-4db9992f765e
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER
+        description: |-
+          - Represents the number of days taken to ship an order.
+          - Sourced from 'DAYS_TO_SHIP' column in 'STG_LINEITEM_ORDERS' table.
+          - Calculated based on the difference between order date and ship date.
+          - Used for monitoring shipping performance, identifying delays, and improving logistics.
+        name: DAYS_TO_SHIP
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: fcc3e43e-be4e-4873-9471-d26c45e1c477
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: dc3a4b4c-482a-4ae1-a210-17eb4531ecc5
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER
+        description: |-
+          - This column is a foreign key referencing the 'DIM_CUSTOMER' dimension table.
+          - It is sourced from the 'DIM_CUSTOMER_KEY' column of the 'DIM_CUSTOMER' table.
+          - Links order information to customer details, enabling customer-centric reporting and analysis.
+          - Used for understanding customer behavior, segmenting customers, and personalizing marketing efforts.
+        name: DIM_CUSTOMER_KEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: ac184137-befa-4f64-bafd-bcf306a336d4
+                stepCounter: ddc0c873-6ce9-4595-b104-b9606520204f
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8ec786c3-7b9a-49db-9936-3d5720ddf23e
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER
+        description: |-
+          - This column is a foreign key referencing the 'DIM_PART' dimension table.
+          - It is sourced from the 'DIM_PART_KEY' column of the 'DIM_PART' table.
+          - Links line item information to part details, enabling part-centric reporting and analysis.
+          - Used for understanding product performance, managing inventory, and optimizing supply chain operations.
+        name: DIM_PART_KEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: a7b0c065-42c2-4c39-bfb3-c93581a08471
+                stepCounter: 5746bda8-2513-42ad-8d63-29f5deea6580
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 812a9678-8036-4854-8d93-8490e9bfe8af
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER
+        description: |-
+          - This column is a foreign key referencing the 'DIM_SUPPLIER' dimension table.
+          - It is sourced from the 'DIM_SUPPLIER_KEY' column of the 'DIM_SUPPLIER' table.
+          - Links line item information to supplier details, enabling supplier-centric reporting and analysis.
+          - Used for evaluating supplier performance, managing supplier relationships, and optimizing procurement processes.
+        name: DIM_SUPPLIER_KEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 795c5cc1-a70d-4d34-a7ff-846fcf065504
+                stepCounter: 78407272-0dbf-4550-9020-64f22342533d
+            transform: ""
+      - acceptedValues:
+          strictMatch: false
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 02381f5b-871f-487e-bed3-7bfc94e294de
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(38,0)
+        description: |-
+          - Represents the available quantity of a part supplied by a supplier.
+          - Sourced from 'PS_AVAILQTY' column in 'STG_LINEITEM_ORDERS' table.
+          - Indicates the current stock level of the part.
+          - Used for inventory management, supply chain planning, and ensuring sufficient stock to meet demand.
+        name: PS_AVAILQTY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 6ac8af98-2459-410f-856c-10ff88c7f07f
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+      - acceptedValues:
+          strictMatch: false
+          values: []
+        appliedColumnTests: {}
+        columnReference:
+          columnCounter: 39ab7fd9-42d4-4bfb-bc27-052e1f60a2d2
+          stepCounter: f44ed737-ca7d-4210-ac80-dff39fa38a97
+        config: {}
+        dataType: NUMBER(12,2)
+        description: |-
+          - Represents the cost of a part supplied by a supplier.
+          - Sourced from 'PS_SUPPLYCOST' column in 'STG_LINEITEM_ORDERS' table.
+          - Indicates the price paid to the supplier for the part.
+          - Used for cost analysis, pricing strategies, and profitability calculations.
+        name: PS_SUPPLYCOST
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 55d8b7fd-c1b2-4de9-9151-11f89c9860ee
+                stepCounter: 23beba28-4b87-4d28-8811-e879c16f754e
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          DIM_CUSTOMER: ddc0c873-6ce9-4595-b104-b9606520204f
+          DIM_PART: 5746bda8-2513-42ad-8d63-29f5deea6580
+          DIM_SUPPLIER: 78407272-0dbf-4550-9020-64f22342533d
+          STG_LINEITEM_ORDERS: 23beba28-4b87-4d28-8811-e879c16f754e
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: TARGET
+            nodeName: DIM_CUSTOMER
+          - locationName: TARGET
+            nodeName: DIM_PART
+          - locationName: TARGET
+            nodeName: DIM_SUPPLIER
+          - locationName: TARGET
+            nodeName: STG_LINEITEM_ORDERS
+        join:
+          joinCondition: |-
+            FROM {{ ref('TARGET', 'STG_LINEITEM_ORDERS') }} "STG_LINEITEM_ORDERS"
+            LEFT JOIN {{ ref('TARGET', 'DIM_CUSTOMER') }} "DIM_CUSTOMER"
+            ON "STG_LINEITEM_ORDERS"."ORDER_CUSTKEY" = "DIM_CUSTOMER"."C_CUSTKEY"
+            LEFT JOIN {{ ref('TARGET', 'DIM_PART') }} "DIM_PART"
+            ON "STG_LINEITEM_ORDERS"."LINEITEM_PARTKEY" = "DIM_PART"."P_PARTKEY"
+            LEFT JOIN {{ ref('TARGET', 'DIM_SUPPLIER') }} "DIM_SUPPLIER"
+            ON "STG_LINEITEM_ORDERS"."LINEITEM_SUPPKEY" = "DIM_SUPPLIER"."S_SUPPKEY"
+        name: STG_LINEITEM_ORDERS_DIM_LOOKUP
+        noLinkRefs: []
+  name: STG_LINEITEM_ORDERS_DIM_LOOKUP
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node
